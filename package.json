@@ -1,0 +1,20 @@
+{
+  "name": "quickdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QuickDesk — HelenAI App Station basic notes, todos, and counter (React + Express)",
+  "scripts": {
+    "install:all": "npm install --prefix api && npm install --prefix web",
+    "build": "npm run build --prefix web",
+    "start": "npm run build --prefix web && npm start --prefix api",
+    "start:api": "npm start --prefix api",
+    "dev:api": "npm run dev --prefix api",
+    "dev:web": "npm run dev --prefix web",
+    "dev": "npm run install:all && node scripts/dev.js",
+    "zip": "node scripts/make-source-zip.js",
+    "test:session": "node scripts/test-session.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
