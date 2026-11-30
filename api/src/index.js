@@ -32,7 +32,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use((req, res, next) => {
   res.setHeader(
     'Content-Security-Policy',
-    "frame-ancestors 'self' https://app.helenai.org http://localhost:* http://127.0.0.1:* https://localhost:*"
+    "frame-ancestors 'self' https://app.helenai.org https://*.helenai.org http://localhost:* http://127.0.0.1:* https://localhost:* http://*.localhost:*"
   );
   res.setHeader('X-Content-Type-Options', 'nosniff');
   next();
@@ -82,6 +82,17 @@ function handleHelenSession(req, res) {
   });
 
   const url = `${PUBLIC_BASE_URL}/app?sid=${encodeURIComponent(session.id)}`;
+
+  // HelenAI browser fallback posts an HTML form into /session. Redirect to the
+  // logged-in app instead of showing raw JSON in the iframe.
+  const wantsHtml =
+    req.is('application/x-www-form-urlencoded') ||
+    req.is('multipart/form-data') ||
+    (typeof req.accepts === 'function' && req.accepts(['html', 'json']) === 'html');
+  if (wantsHtml) {
+    return res.redirect(302, url);
+  }
+
   return res.json({ url });
 }
 
